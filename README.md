@@ -88,6 +88,7 @@ Para repetir todas as execuções do relatório, ver a seção 3 abaixo.
 |---|---|
 | `'python' não é reconhecido` | Reinstale o Python marcando *Add python.exe to PATH* e abra um Git CMD novo. |
 | `'locust' não é reconhecido` | Ambiente não ativado: `.venv\Scripts\activate.bat` na pasta do trabalho. |
+| `'...\locust.exe' foi bloqueado pela política do Device Guard` | O Windows bloqueou o executável. Use sempre `python -m locust ...`, como nos comandos acima. |
 | `ModuleNotFoundError: No module named 'flask'` | Faltou o passo 2: `python -m pip install -r sistemas\pacote-A\requirements.txt`. |
 | `Address already in use` / porta ocupada | O sistema já está rodando em outra janela: use essa ou feche-a com `Ctrl+C`. |
 | Conexão recusada | A janela 1 parou: rode `python app.py` de novo. |
@@ -135,7 +136,7 @@ cd produtos-web/api && npm install && npm run build && PORT=3000 node dist/serve
 > cd pacote-A\desafio
 > set TIPO_TESTE=carga
 > set DURACAO_S=30
-> locust -f locustfile_matricula.py --host http://127.0.0.1:5000 --headless --csv demo
+> python -m locust -f locustfile_matricula.py --host http://127.0.0.1:5000 --headless --csv demo
 > ```
 > (`DURACAO_S=30` encurta a carga para 30 s; sem ele são 120 s, como no relatório.)
 
@@ -150,7 +151,7 @@ cada execução concluída deixa um arquivo `<prefixo>.ok` e é pulada se o scri
 
 | O quê | Linux/macOS | Windows (PowerShell) | Duração |
 |---|---|---|---|
-| Exemplo A | `TIPO_TESTE=carga locust -f pacote-A/exemplo/locustfile.py --host http://localhost:5000 --headless --csv resultados/pacote-A/exemplo/carga --html resultados/pacote-A/exemplo/carga.html` (repetir com `estresse`) | `$env:TIPO_TESTE="carga"; locust ...` | 2 + 5 min |
+| Exemplo A | `TIPO_TESTE=carga python -m locust -f pacote-A/exemplo/locustfile.py --host http://localhost:5000 --headless --csv resultados/pacote-A/exemplo/carga --html resultados/pacote-A/exemplo/carga.html` (repetir com `estresse`) | `$env:TIPO_TESTE="carga"; python -m locust ...` | 2 + 5 min |
 | Exemplo B | `python -m locust -f pacote-B/exemplo/locustfile.py --host http://127.0.0.1:8000 --headless -u 20 -r 2 -t 90s --stop-timeout 5s --csv resultados/pacote-B/exemplo/carga20_r1 --html resultados/pacote-B/exemplo/carga20_r1.html` | igual | 1,5 min |
 | Desafio A (carga ×3, pico ×3, estresse) | `bash ferramentas/rodar_pacote_A.sh` | `ferramentas\rodar_pacote_A.ps1` | ~15 min |
 | Desafio B (6 fases × 3) | `bash ferramentas/rodar_pacote_B.sh` | `ferramentas\rodar_pacote_B.ps1` | ~24 min |
