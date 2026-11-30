@@ -69,7 +69,7 @@ cd C:\Projetos\es3-trabalho1-desempenho
 cd pacote-A\desafio
 set TIPO_TESTE=carga
 set DURACAO_S=30
-locust -f locustfile_matricula.py --host http://127.0.0.1:5000 --headless --csv demo
+python -m locust -f locustfile_matricula.py --host http://127.0.0.1:5000 --headless --csv demo
 ```
 - `TIPO_TESTE`: `carga`, `pico` ou `estresse`. `DURACAO_S=30` encurta a carga para 30 s (sem ele: 120 s, como no relatório).
 - O teste zera o sistema sozinho antes de começar.
